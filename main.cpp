@@ -6,8 +6,8 @@
 using namespace std;
 
 const int WAKTU_GAME = 600;
-const int DURASI_TIKUS = 30;
-const int JEDA_TIKUS = 10;
+const int DURASI_TIKUS = 15;
+const int JEDA_TIKUS = 5;
 const int NYAWA_AWAL = 3;
 
 void gambarpapan(int tikus) {
@@ -75,7 +75,7 @@ int main() {
                 nyawa--;
                 tikus = 0;
                 jeda = JEDA_TIKUS;
-                pesan = "Telat! Tikusnya kabur. Nyawa berkurang.";
+                pesan = "Belajar lagi dekk! Tikusnya kabur. Nyawa berkurang.";
                 warnaPesan = 3;
             }
         }
@@ -85,10 +85,10 @@ int main() {
                 skor += 10;
                 tikus = 0;
                 jeda = JEDA_TIKUS;
-                pesan = "Kena! +10 poin.";
+                pesan = "GOKILL! +10 poin.";
                 warnaPesan = 2;
             }else {
-                pesan = "Salah kotak!";
+                pesan = "OON LUU!! Salah kotak!";
                 warnaPesan = 3;
 
             }
