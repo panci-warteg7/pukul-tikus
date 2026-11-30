@@ -2,13 +2,45 @@
 #include <cstdlib>
 #include <ctime>
 #include <string>
+#include <cstring>
 
 using namespace std;
 
 const int WAKTU_GAME = 600;
 const int DURASI_TIKUS = 15;
-const int JEDA_TIKUS = 5;
+const int JEDA_TIKUS = 15;
 const int NYAWA_AWAL = 3;
+
+int loading(){
+  initscr();
+  curs_set(0);
+
+  int tinggi, lebar;
+  getmaxyx(stdscr, tinggi, lebar);
+
+  const char *judul = "loading...";
+  const char *garis = "-----------";
+  const char *kotak = "|         |";
+
+  int xKotak = (lebar - strlen(garis)) / 2;
+  int xJudul = (lebar - strlen(judul)) / 2;
+  int y = tinggi - 5;
+
+  mvprintw(y, xJudul, "%s", judul);
+  mvprintw(y + 1, xKotak, "%s", garis);
+  mvprintw(y + 2, xKotak, "%s", kotak);
+  mvprintw(y + 3, xKotak, "%s", garis);
+
+  for (int f = 0; f < 3; f ++){
+    mvprintw(y + 2, xKotak + 1 + f * 3, ">>>");
+    refresh();
+    napms(1000);
+  }
+
+  endwin();
+  
+  return 0;
+}
 
 void gambarpapan(int tikus) {
     int mulaiY = 5;
@@ -25,7 +57,7 @@ void gambarpapan(int tikus) {
             printw("|");
             if (nomor == tikus) {
                 attron(COLOR_PAIR(1) | A_BOLD);
-                printw(" (O) ")
+                printw(" (O) ");
                 attroff(COLOR_PAIR(1) | A_BOLD);
             } else {
                 printw(" %d ", nomor);
@@ -38,6 +70,7 @@ void gambarpapan(int tikus) {
 }
 
 int main() {
+    loading();
     initscr();
     cbreak();
     noecho();
